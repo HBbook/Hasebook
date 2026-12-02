@@ -380,12 +380,16 @@ main h2::after{content:"";width:10px;height:10px;margin-left:2px;background:var(
 .pf .tx{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:11px;padding:0}
 .ptext{font-size:14px;white-space:pre-wrap;word-break:break-word}
 .pcard{border-left:4px solid var(--acc2)}
+
+.brand.home{color:inherit;text-decoration:none;cursor:pointer;border-radius:12px}
+.brand.home:hover h1{color:var(--acc)}
+.brand.home:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 @media(max-width:600px){.card{grid-template-columns:44px minmax(0,1fr)}.slot{width:44px;height:44px}.slot .ico{transform:none}.nm{font-size:15px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-<div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>헤이즈바운드 도감</h1><p class="sub">레시피 1021개 · 재료 지도 · 의뢰판 · 주문</p></div></div>
+<a class="brand home" id="home" href="#cook" title="처음 화면으로"><span class="mark" aria-hidden="true"></span><div><h1>헤이즈바운드 도감</h1><p class="sub">레시피 1021개 · 재료 지도 · 의뢰판 · 주문</p></div></a>
 <nav class="nav" id="nav" aria-label="메뉴"></nav>
 </div></header>
 <div class="bar"><div class="in">
@@ -1125,8 +1129,8 @@ function subscribeOrders(){
 }
 
 /* ---------- live updates (업데이트) ---------- */
-const BUILD=1796201750; // number, bumps on every republish
-const LOG0=[["2026-12-02", "레시피 도감 공개 (분류·등급별 목록)"], ["2026-12-02", "하위 재료 링크, 제보 탭, 등급·난이도 설정, 제작 목록"], ["2026-12-02", "지도 탭 (재료 찾기, 장소별 재료 카드, 장소 설정)"], ["2026-12-02", "의뢰 탭, 추천 경로, 새 장소 19곳 반영"], ["2026-12-02", "전체 탭, 자리 등급 반영, 주문 탭, 실시간 업데이트 알림·내역"], ["2026-12-02", "제보 탭에 자유 제보(글·사진·파일) 추가, 관리자 제보 내려받기"], ["2026-12-02", "디자인 개편 (양피지 톤, 선 아이콘, 별 장식)"], ["2026-12-02", "아이템 아이콘 정리: 흰 배경 제거(투명), 외곽선·색 깔끔하게"]]; // [[date, text]] baked into this version
+const BUILD=1796202511; // number, bumps on every republish
+const LOG0=[["2026-12-02", "레시피 도감 공개 (분류·등급별 목록)"], ["2026-12-02", "하위 재료 링크, 제보 탭, 등급·난이도 설정, 제작 목록"], ["2026-12-02", "지도 탭 (재료 찾기, 장소별 재료 카드, 장소 설정)"], ["2026-12-02", "의뢰 탭, 추천 경로, 새 장소 19곳 반영"], ["2026-12-02", "전체 탭, 자리 등급 반영, 주문 탭, 실시간 업데이트 알림·내역"], ["2026-12-02", "제보 탭에 자유 제보(글·사진·파일) 추가, 관리자 제보 내려받기"], ["2026-12-02", "디자인 개편 (양피지 톤, 선 아이콘, 별 장식)"], ["2026-12-02", "아이템 아이콘 정리: 흰 배경 제거(투명), 외곽선·색 깔끔하게"], ["2026-12-02", "맨 위 '헤이즈바운드 도감'을 누르면 처음 화면(레시피)으로"]]; // [[date, text]] baked into this version
 let PACK=null, META=null, packApplied=null;
 function toast(html,btns){
   let t=document.getElementById('toast'); if(!t){t=document.createElement('div'); t.id='toast'; t.setAttribute('role','status'); document.body.appendChild(t)}
@@ -1274,6 +1278,7 @@ const tabClick=e=>{const b=e.target.closest('button'); if(!b) return; if(cat==='
 tabs.addEventListener('click',tabClick); navEl.addEventListener('click',tabClick);
 chips.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; if(b.dataset.need){needOnly=!needOnly; b.setAttribute('aria-pressed',needOnly); if(cat==='_report'){cat='cook'} draw(); return} const v=+b.dataset.v; on.has(v)?on.delete(v):on.add(v); b.setAttribute('aria-pressed',on.has(v)); draw()});
 q.addEventListener('input',draw);
+document.getElementById('home')?.addEventListener('click',e=>{e.preventDefault(); if(q) q.value=''; cat='cook'; history.replaceState(null,'',location.pathname+location.search+'#cook'); draw(); window.scrollTo({top:0,behavior:'smooth'})});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(h.startsWith('_map')){const s=decodeURIComponent(h.slice(5))||null; if(cat==='_map'&&document.getElementById('mapwrap')) setSel(s); else openMapFor(s)} else if(CATS.some(c=>c[0]===h)||['_report','_quest','_order','_all'].includes(h)){cat=h; draw()} else if(BYK.has(h)) goTo(h)});
 let pend=false;
 function aggregateAndDraw(){aggregate(); if(pend) return; pend=true; requestAnimationFrame(()=>{pend=false;
