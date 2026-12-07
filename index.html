@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>헤이즈바운드 레시피 도감</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Gowun+Batang:wght@700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Symbols+2&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 게임 안 주문 제작 카드를 그대로 옮긴 깔끔한 레퍼런스 목록
    IDEA: 게임 속 대행 글 카드(아이콘 칸 + 등급색 이름 + 재료 줄)
@@ -16,7 +16,7 @@
 --r0:light-dark(#8a93a3,#aab3c2);--r1:light-dark(#3c9a57,#5cc77b);--r2:light-dark(#2f74d0,#6aa5ff);--r3:light-dark(#8b4fd1,#b58cff);--r4:light-dark(#c18f0a,#f0c442);--rx:light-dark(#a7afbc,#5a6473)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic","Meiryo",system-ui,"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Thai","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;overflow-x:clip}
 header{padding:28px max(4vw,16px) 8px;max-width:1240px;margin:0 auto}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800}
 .sub{color:var(--mut);margin:0;font-size:14px}
@@ -292,7 +292,7 @@ header.top .in{max-width:1240px;margin:0 auto;padding:14px max(4vw,16px);display
 .brand{display:flex;align-items:center;gap:12px}
 .mark{width:42px;height:42px;border-radius:12px;background:conic-gradient(from 210deg,var(--acc),#4f9a8f,var(--acc2),var(--acc));box-shadow:inset 0 0 0 3px light-dark(#fffdf8,#201d17),0 2px 6px #0002;position:relative;flex:none}
 .mark::after{content:"";position:absolute;inset:11px;border-radius:50%;border:2.5px solid light-dark(#fffdf8,#201d17);border-top-color:transparent;transform:rotate(-30deg)}
-h1{font-family:"Gowun Batang","Noto Serif KR",serif;font-size:clamp(22px,3vw,28px);letter-spacing:-.01em;margin:0;line-height:1.15}
+h1{font-family:"Gowun Batang","Noto Serif KR","Noto Sans JP","Hiragino Mincho ProN","Yu Mincho","Noto Sans Symbols 2","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif;font-size:clamp(22px,3vw,28px);letter-spacing:-.01em;margin:0;line-height:1.15}
 .sub{font-size:12.5px;margin-top:2px}
 .nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;border:1px solid var(--line);overflow-x:auto;max-width:100%}
 .nav .nb{flex:none;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mut);font:inherit;font-size:14.5px;font-weight:700;padding:8px 16px;border-radius:10px;cursor:pointer;min-height:40px;transition:background .15s,color .15s}
@@ -314,9 +314,9 @@ input[type=search]{border-radius:12px;background:var(--card) no-repeat 12px 50%/
 #dbst{font-size:12px}
 .bar .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
 #hbtns{margin-top:0}
-h2{font-family:"Gowun Batang","Noto Serif KR",serif;font-size:19px;margin:30px 0 12px;letter-spacing:-.01em}
+h2{font-family:"Gowun Batang","Noto Serif KR","Noto Sans JP","Hiragino Mincho ProN","Yu Mincho","Noto Sans Symbols 2","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif;font-size:19px;margin:30px 0 12px;letter-spacing:-.01em}
 h2 .dot{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 0%,var(--card)),0 0 0 4px var(--line)}
-h2 small{font-family:"Noto Sans KR",sans-serif}
+h2 small{font-family:"Noto Sans KR","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic","Meiryo",system-ui,"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Thai","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .grid{gap:12px}
 .card{border-radius:14px;padding:12px 14px 12px 16px;border-color:var(--line);box-shadow:0 1px 0 #00000008;transition:box-shadow .15s,transform .15s;overflow:hidden}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rc);opacity:.85}
@@ -335,11 +335,11 @@ h2 small{font-family:"Noto Sans KR",sans-serif}
 .btn.pri:hover{filter:brightness(1.07)}
 .tcard{border-radius:14px;box-shadow:0 1px 0 #00000008}
 .tcard header{background:color-mix(in srgb,var(--tc) 12%,var(--card))}
-.tcard header b{font-family:"Gowun Batang","Noto Serif KR",serif;font-size:16px}
+.tcard header b{font-family:"Gowun Batang","Noto Serif KR","Noto Sans JP","Hiragino Mincho ProN","Yu Mincho","Noto Sans Symbols 2","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif;font-size:16px}
 .mapwrap{border-radius:16px;box-shadow:0 2px 12px #0000000f}
 #cartbtn{background:var(--acc)}
 dialog{border-radius:18px;box-shadow:0 20px 60px #0004}
-.dlg h3{font-family:"Gowun Batang","Noto Serif KR",serif;font-size:20px}
+.dlg h3{font-family:"Gowun Batang","Noto Serif KR","Noto Sans JP","Hiragino Mincho ProN","Yu Mincho","Noto Sans Symbols 2","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif;font-size:20px}
 @media(max-width:700px){header.top .in{padding:10px 12px;gap:10px}.mark{width:34px;height:34px}.nav{width:100%}.nav .nb{padding:7px 9px;font-size:13.5px}}
 :root{--r0:light-dark(#6f685c,#bdb5a5)}
 .unk .nm{color:var(--ink)}
@@ -559,7 +559,7 @@ ul.tr li.mid>details>.tn{background:light-dark(#e6f3ee,#1f3430);border-radius:8p
 /* ===== 주문: 의뢰 게시판 ===== */
 .ordwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
 @media(max-width:900px){.ordwrap{grid-template-columns:1fr}}
-.opanel .oph{margin:0 0 10px;font-family:"Gowun Batang","Noto Serif KR",serif;font-size:18px}
+.opanel .oph{margin:0 0 10px;font-family:"Gowun Batang","Noto Serif KR","Noto Sans JP","Hiragino Mincho ProN","Yu Mincho","Noto Sans Symbols 2","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif;font-size:18px}
 .of2{grid-template-columns:1fr!important}
 .orhd,.orow2{display:grid;grid-template-columns:minmax(0,1fr) 64px 118px 38px;gap:6px;align-items:center}
 .orhd{font-size:11.5px;color:var(--mut);font-weight:700;padding:0 2px 2px}
@@ -592,7 +592,7 @@ ul.tr li.mid>details>.tn{background:light-dark(#e6f3ee,#1f3430);border-radius:8p
 .ost{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px}
 .ost.open{background:#fff3d6;color:#9a6400}.ost.took{background:#e3eefc;color:#2758b3}.ost.done{background:#e1f3e7;color:#1f7a45}
 .otime{margin-left:auto;font-size:11.5px;color:var(--mut)}
-.owant{display:flex;flex-wrap:wrap;gap:6px 14px;padding:6px 0 2px;font-family:"Gowun Batang","Noto Serif KR",serif}
+.owant{display:flex;flex-wrap:wrap;gap:6px 14px;padding:6px 0 2px;font-family:"Gowun Batang","Noto Serif KR","Noto Sans JP","Hiragino Mincho ProN","Yu Mincho","Noto Sans Symbols 2","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif}
 .ow{display:inline-flex;align-items:center;gap:4px;font-size:17px}
 .ow .ico{transform:scale(.9);margin:-3px -2px}
 .ow i{font-style:normal;font-weight:800;color:var(--oc);font-family:inherit}
@@ -739,6 +739,9 @@ ul.tr li.mid>details>.tn{background:light-dark(#e6f3ee,#1f3430);border-radius:8p
   .otn{grid-template-columns:22px auto minmax(0,1fr);grid-template-areas:"t n n" ". c s"}
   .otn .ots{justify-self:end;text-align:right}
 }
+
+/* 일본어 이모티콘(카오모지)·기호 글자가 네모로 깨지지 않게 */
+.cmt p,.cmt textarea,.ocmt,.omemo,#omemo,#gmemo,#omemoin,.ofld textarea{font-family:"Noto Sans KR","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic","Meiryo",system-ui,"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Thai","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-ligatures:none}
 @media(max-width:600px){.card{grid-template-columns:44px minmax(0,1fr)}.slot{width:44px;height:44px}.slot .ico{transform:none}.nm{font-size:15px}}
 </style>
 </head>
@@ -1723,7 +1726,7 @@ function subscribeOrders(){
 }
 
 /* ---------- live updates (업데이트) ---------- */
-const BUILD=1796624093; // number, bumps on every republish
+const BUILD=1796626208; // number, bumps on every republish
 const LOG0=[["2026-12-07", "12월 업데이트: 새 레시피, 지도, 재료 정보", [["레시피", ["새 레시피 115개 추가 (전체 1136개)", "· 염색 의장(망토·브로치·화승총), 등불 꿀구이·등불 기름, 실타래 등 36개", "· 주문 제작에만 있던 의장 79개 (예복·드레스·망토·장신구 등)", "레시피 카드 아래에 아이템 설명·효과가 바로 보임 (세트 효과는 눌러서 펼침)", "사람들이 고른 난이도 20개 반영", "첫 화면이 '전체' 탭으로 열림"]], ["재료 정보", ["재료 이름을 누르면 설명과 함께 '잘 나오는 순' 장소 목록이 뜸", "· 필요한 숙련 등급, 한 번에 나오는 개수, 집중 채집 여부 표시", "· 장소를 누르면 지도에서 바로 그 자리로 이동"]], ["제작 목록", ["만들 것마다 재료 구성을 단계별로 보여 줌 (처음엔 접혀 있고, 누를 때마다 한 단계씩 펼침)", "먼저 만들어야 하는 중간 재료(초록 '제작')와 캐서 모으는 재료를 구분"]], ["지도", ["새로 열린 장소 64곳 추가 (솔트리치·피트모어·오크홀로우 서쪽 등), 지도 배경도 새로 그림", "★ 유저 추천 수급지 추가: 이탄 덩이, 녹슨 쇠붙이·화살촉·못, 곰 가죽 조각, 안개 짐승의 털 (필요 숙련 등급 포함)", "재료로 찾으면 장소를 잘 나오는 순서대로 번호를 붙여 보여 줌 (순위 정보가 없는 곳은 아래에 따로)", "목록에서 장소를 고르면 지도가 그 자리로 옮겨 가 ▼로 표시하고, 다른 자리는 흐리게"]], ["주문", ["제작 목록에서 가져온 주문이 만드는 분류(세공·대장·요리…)별 의뢰서로 자동으로 나뉨 (줄마다 맡길 곳을 바꿀 수 있음)", "의뢰서 안 재료는 제작 목록처럼 단계별로 펼쳐 보는 구성으로 보임", "누구나 재료마다 ‘있음’ 체크나 개수를 적을 수 있음 · 완제나 중간 재료를 체크하면 그 아래 재료는 자동으로 해결 · 📦로 ‘창고에 올려둘게요’ 표시", "올리기 전·후 모두 재료를 더 넣을 수 있고, 메모는 첫 댓글처럼 뜸", "채집물 의뢰 따로 올리기: 개수 지정 또는 소량(10개 이하)·대량(50개 이상)·상시 필요 중 선택, 메모 가능", "제작자(모으는 사람) 칸에 누구나 이름을 적어 둘 수 있음", "메모 아래로 누구나 댓글을 달 수 있고, 번호에 >>를 붙여 답글을 이어 달 수 있음", "의뢰판처럼 카드로 보이고, 분류별로 골라 볼 수 있음"]], ["휴대폰", ["지도의 장소 목록이 화면 아래에서 올라오는 창으로 바뀜 (손잡이를 눌러 크게/작게)", "장소 정보는 접힌 채로 시작해 지도를 가리지 않음"]]]], ["2026-12-02", "도감 첫 공개", [["레시피", ["분류·등급별 레시피 목록, 재료를 누르면 하위 레시피로 이동", "등급·난이도 고르기, 제작 목록에 담아 필요한 재료 총량 계산"]], ["지도", ["재료로 장소 찾기, 장소별 나는 재료와 자리 등급", "의뢰 재료를 모으는 추천 경로"]], ["그 밖", ["의뢰·주문 탭", "제보 탭 (글·사진·파일로 정보 알려 주기)", "새 버전이 나오면 알림"]]]]]; // [[date, text]] baked into this version
 let PACK=null, META=null, packApplied=null;
 function toast(html,btns){
