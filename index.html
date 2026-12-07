@@ -839,7 +839,7 @@ const effGr=r=>{if(r[5]) return [r[5],false]; const t=top(AGG[r[6]]?.g); return 
 function saveMine(){
   if(!db||!uid) return Promise.reject(new Error('no db'));
   const body=JSON.parse(JSON.stringify(mine)); body.at=Date.now(); if(NICK) body.nick=NICK;
-  writing=writing.catch(()=>{}).then(()=>db.doc('votes/'+uid).set(body));
+  writing=writing.catch(()=>{}).then(()=>db.doc('votes/'+uid).set(fsEnc(body)));
   return writing;
 }
 
@@ -994,7 +994,7 @@ out.addEventListener('click',async e=>{
   const rm=e.target.closest('.mrow .btn'); if(rm){rm.parentElement.remove(); repDraft=readRep(); return}
   if(e.target.id==='rcopy'){const x=readRep(); const t=`[헤이즈바운드 도감 레시피 제보] ${x.n} ${x.p}개 (${CL[x.c]}) · 등급 ${RS(x.r)[1]} · 난이도 ${x.g||'?'} · 재료: ${x.m.map(m=>m[1]+' '+m[0]+'개').join(', ')||'-'}${x.memo?' · 메모: '+x.memo:''}`; const msg=document.getElementById('rmsg'); try{await navigator.clipboard.writeText(t); msg.textContent='복사했다'}catch(_){msg.textContent=t} return}
   const d=e.target.closest('[data-del]'); if(d){const [u,id]=d.dataset.del.split('|'); if(!db) return; d.disabled=true;
-    try{ if(u===uid){mine.rep=(mine.rep||[]).filter(y=>String(y.id)!==id); await saveMine()} else if(isOwner){const cur=ALL[u]||{}; await db.doc('votes/'+u).update({rep:(cur.rep||[]).filter(y=>String(y&&y.id)!==id)})} }catch(_){d.disabled=false}}
+    try{ if(u===uid){mine.rep=(mine.rep||[]).filter(y=>String(y.id)!==id); await saveMine()} else if(isOwner){const cur=ALL[u]||{}; await db.doc('votes/'+u).update(fsEnc({rep:(cur.rep||[]).filter(y=>String(y&&y.id)!==id)}))} }catch(_){d.disabled=false}}
 });
 
 /* ---------- craft list (제작 목록) ---------- */
@@ -1655,7 +1655,7 @@ function redrawOList(){ const l=document.getElementById('olist'); if(!l||cat!=='
 document.addEventListener('focusout',()=>{ if(OPEND) setTimeout(()=>{ if(OPEND) redrawOList() },300) });
 function redrawCard(id){ const o=ORD.find(x=>x.id===id); const el=document.getElementById('oc-'+id); if(!o||!el) return redrawOList(); const t=document.createElement('div'); t.innerHTML=ordCard(o); el.replaceWith(t.firstElementChild) }
 function ordLocal(id,patch){ const o=ORD.find(x=>x.id===id); if(o) Object.assign(o,patch) }
-async function ordUpd(id,patch,btn){ if(!db) return false; if(btn) btn.disabled=true; try{ await db.doc('orders/'+id).update(patch); ordLocal(id,patch); return true }catch(_){ if(btn){btn.disabled=false; btn.textContent='저장 실패 — 다시'} return false } }
+async function ordUpd(id,patch,btn){ if(!db) return false; if(btn) btn.disabled=true; try{ await db.doc('orders/'+id).update(fsEnc(patch)); ordLocal(id,patch); return true }catch(err){ console.warn('order update failed',err); if(btn){btn.disabled=false; btn.textContent='저장 실패 — 다시'} return false } }
 // 체크 상태: 바로 화면에 반영하고 잠깐 뒤 저장 (그사이 들어오는 새 데이터에 덮이지 않게)
 const OPST={}; const OSTT={};
 function stOf(oid){ if(oid.startsWith('_d:')){ const g=oid.slice(3); ordDraft=ordDraft||readOrd(); ordDraft.st=ordDraft.st||{}; return ordDraft.st[g]=ordDraft.st[g]||{} } const o=ORD.find(x=>x.id===oid); if(!o) return null; if(!o.st||typeof o.st!=='object') o.st={}; return o.st }
@@ -1696,9 +1696,9 @@ async function ordClick(e){
   const msg=document.getElementById('omsg');
   if(t.id==='ocopy'){const ds=buildOrderDocs(); if(!ds){msg.textContent='필요한 걸 먼저 적어 주세요'; return true} const tx=ds.map(o=>`[헤이즈바운드 ${kindName(o.kind)} 의뢰] ${o.nick}: ${o.items.map(x=>x[0]+' ×'+x[1]).join(', ')}\n필요한 재료: ${treeText(o.tree,o.st)||'없음'}`).join('\n\n')+(ds[0].memo?'\n메모: '+ds[0].memo:''); try{await navigator.clipboard.writeText(tx); msg.textContent='복사했다'}catch(_){msg.textContent=tx} return true}
   if(t.id==='osend'){ if(!NICK){msg.textContent='의뢰인 닉네임을 적어 주세요'; document.getElementById('onick').focus(); return true} const ds=buildOrderDocs(); if(!ds||!ds.length){msg.textContent='필요한 걸 먼저 적어 주세요'; return true} t.disabled=true; msg.textContent='올리는 중…';
-    try{ for(const o of ds) await db.collection('orders').add(o); ordDraft=null; drawOrders(); const m2=document.getElementById('omsg'); if(m2) m2.textContent=ds.length>1?`의뢰 ${ds.length}장을 올렸다!`:'주문을 올렸다!' }catch(err){ t.disabled=false; msg.textContent=err&&err.code==='invalid_argument'?'이 권한으로는 저장이 안 된다 — 내용 복사로 보내 주세요':err&&err.code==='quota_exceeded'?'저장 공간이 꽉 찼다. 완료된 주문을 지워 주세요':'저장 실패 — 잠시 뒤 다시' } return true }
+    try{ for(const o of ds) await db.collection('orders').add(fsEnc(o)); ordDraft=null; drawOrders(); const m2=document.getElementById('omsg'); if(m2) m2.textContent=ds.length>1?`의뢰 ${ds.length}장을 올렸다!`:'주문을 올렸다!' }catch(err){ console.warn('order add failed',err); t.disabled=false; msg.textContent=err&&err.code==='invalid_argument'?'이 권한으로는 저장이 안 된다 — 내용 복사로 보내 주세요':err&&err.code==='quota_exceeded'?'저장 공간이 꽉 찼다. 완료된 주문을 지워 주세요':'저장 실패 — 잠시 뒤 다시' } return true }
   if(t.id==='gsend'){ const g=readG(); if(!NICK){msg.textContent='의뢰인 닉네임을 적어 주세요'; document.getElementById('gnick').focus(); return true} const items=g.rows.filter(r=>r[0]).map(([nm,am,qq])=>[nm,am==='n'?qq:0,am]).slice(0,30); if(!items.length){msg.textContent='구하는 채집물을 적어 주세요'; return true} t.disabled=true; msg.textContent='올리는 중…';
-    try{ await db.collection('orders').add({nick:NICK,kind:'_gat',gat:true,items,st:{},memo:g.memo,cm:[],at:Date.now(),uid:uid||'',done:false,by:''}); gDraft=null; drawOrders(); const m2=document.getElementById('omsg'); if(m2) m2.textContent='채집물 의뢰를 올렸다!' }catch(err){ t.disabled=false; msg.textContent='저장 실패 — 잠시 뒤 다시' } return true }
+    try{ await db.collection('orders').add(fsEnc({nick:NICK,kind:'_gat',gat:true,items,st:{},memo:g.memo,cm:[],at:Date.now(),uid:uid||'',done:false,by:''})); gDraft=null; drawOrders(); const m2=document.getElementById('omsg'); if(m2) m2.textContent='채집물 의뢰를 올렸다!' }catch(err){ console.warn('order add failed',err); t.disabled=false; msg.textContent=err&&err.code==='invalid_argument'?'이 권한으로는 저장이 안 된다':'저장 실패 — 잠시 뒤 다시' } return true }
   if(t.closest('[data-omx]')){ const id=OMODE&&OMODE.id; OMODE=null; OED=null; if(id) redrawCard(id); if(OPEND) redrawOList(); return true }
   const oc=t.closest('[data-ocraft]'); if(oc){ OMODE={id:oc.dataset.ocraft,what:'craft'}; redrawCard(oc.dataset.ocraft); const i=document.getElementById('ocrin'); if(i){i.focus(); if(!i.value&&NICK) i.value=NICK} return true }
   const cs=t.closest('[data-ocrsave]'); if(cs){ const id=cs.dataset.ocrsave; const v=(document.getElementById('ocrin')?.value||'').trim().slice(0,20); if(await ordUpd(id,{by:v,byAt:Date.now()},cs)){OMODE=null; redrawCard(id)} return true }
@@ -1712,15 +1712,18 @@ async function ordClick(e){
   const rm=t.closest('[data-orm]'); if(rm&&db){ rm.disabled=true; try{await db.doc('orders/'+rm.dataset.orm).delete(); ORD=ORD.filter(x=>x.id!==rm.dataset.orm); redrawOList()}catch(_){rm.disabled=false} return true }
   return false;
 }
+// 파이어베이스는 배열 안의 배열을 못 담는다 → {__a:[...]}로 감싸서 저장하고 읽을 때 푼다
+function fsEnc(v){ if(Array.isArray(v)) return v.map(x=>Array.isArray(x)?{__a:fsEnc(x)}:fsEnc(x)); if(v&&typeof v==='object'){const o={}; for(const k in v) o[k]=fsEnc(v[k]); return o} return v }
+function fsDec(v){ if(Array.isArray(v)) return v.map(fsDec); if(v&&typeof v==='object'){ const ks=Object.keys(v); if(ks.length===1&&ks[0]==='__a'&&Array.isArray(v.__a)) return fsDec(v.__a); const o={}; for(const k of ks) o[k]=fsDec(v[k]); return o } return v }
 function subscribeOrders(){
   db.collection('orders').orderBy('at','desc').limit(300).onSnapshot(snap=>{
-    ORD=snap.docs.map(d=>({...d.data(),id:d.id})).filter(o=>o&&typeof o==='object'); ORD.forEach(o=>{ if(OPST[o.id]) o.st=OPST[o.id] });
+    ORD=snap.docs.map(d=>({...fsDec(d.data()||{}),id:d.id})).filter(o=>o&&typeof o==='object'); ORD.forEach(o=>{ if(OPST[o.id]) o.st=OPST[o.id] });
     drawTabs(); redrawOList();
   },()=>{});
 }
 
 /* ---------- live updates (업데이트) ---------- */
-const BUILD=1796620357; // number, bumps on every republish
+const BUILD=1796623552; // number, bumps on every republish
 const LOG0=[["2026-12-07", "12월 업데이트: 새 레시피, 지도, 재료 정보", [["레시피", ["새 레시피 115개 추가 (전체 1136개)", "· 염색 의장(망토·브로치·화승총), 등불 꿀구이·등불 기름, 실타래 등 36개", "· 주문 제작에만 있던 의장 79개 (예복·드레스·망토·장신구 등)", "레시피 카드 아래에 아이템 설명·효과가 바로 보임 (세트 효과는 눌러서 펼침)", "사람들이 고른 난이도 20개 반영", "첫 화면이 '전체' 탭으로 열림"]], ["재료 정보", ["재료 이름을 누르면 설명과 함께 '잘 나오는 순' 장소 목록이 뜸", "· 필요한 숙련 등급, 한 번에 나오는 개수, 집중 채집 여부 표시", "· 장소를 누르면 지도에서 바로 그 자리로 이동"]], ["제작 목록", ["만들 것마다 재료 구성을 단계별로 보여 줌 (처음엔 접혀 있고, 누를 때마다 한 단계씩 펼침)", "먼저 만들어야 하는 중간 재료(초록 '제작')와 캐서 모으는 재료를 구분"]], ["지도", ["새로 열린 장소 64곳 추가 (솔트리치·피트모어·오크홀로우 서쪽 등), 지도 배경도 새로 그림", "★ 유저 추천 수급지 추가: 이탄 덩이, 녹슨 쇠붙이·화살촉·못, 곰 가죽 조각, 안개 짐승의 털 (필요 숙련 등급 포함)", "재료로 찾으면 장소를 잘 나오는 순서대로 번호를 붙여 보여 줌 (순위 정보가 없는 곳은 아래에 따로)", "목록에서 장소를 고르면 지도가 그 자리로 옮겨 가 ▼로 표시하고, 다른 자리는 흐리게"]], ["주문", ["제작 목록에서 가져온 주문이 만드는 분류(세공·대장·요리…)별 의뢰서로 자동으로 나뉨 (줄마다 맡길 곳을 바꿀 수 있음)", "의뢰서 안 재료는 제작 목록처럼 단계별로 펼쳐 보는 구성으로 보임", "누구나 재료마다 ‘있음’ 체크나 개수를 적을 수 있음 · 완제나 중간 재료를 체크하면 그 아래 재료는 자동으로 해결 · 📦로 ‘창고에 올려둘게요’ 표시", "올리기 전·후 모두 재료를 더 넣을 수 있고, 메모는 첫 댓글처럼 뜸", "채집물 의뢰 따로 올리기: 개수 지정 또는 소량(10개 이하)·대량(50개 이상)·상시 필요 중 선택, 메모 가능", "제작자(모으는 사람) 칸에 누구나 이름을 적어 둘 수 있음", "메모 아래로 누구나 댓글을 달 수 있고, 번호에 >>를 붙여 답글을 이어 달 수 있음", "의뢰판처럼 카드로 보이고, 분류별로 골라 볼 수 있음"]], ["휴대폰", ["지도의 장소 목록이 화면 아래에서 올라오는 창으로 바뀜 (손잡이를 눌러 크게/작게)", "장소 정보는 접힌 채로 시작해 지도를 가리지 않음"]]]], ["2026-12-02", "도감 첫 공개", [["레시피", ["분류·등급별 레시피 목록, 재료를 누르면 하위 레시피로 이동", "등급·난이도 고르기, 제작 목록에 담아 필요한 재료 총량 계산"]], ["지도", ["재료로 장소 찾기, 장소별 나는 재료와 자리 등급", "의뢰 재료를 모으는 추천 경로"]], ["그 밖", ["의뢰·주문 탭", "제보 탭 (글·사진·파일로 정보 알려 주기)", "새 버전이 나오면 알림"]]]]]; // [[date, text]] baked into this version
 let PACK=null, META=null, packApplied=null;
 function toast(html,btns){
@@ -1897,7 +1900,7 @@ draw();
   if(isOwner){const hb=document.getElementById('hbtns'); if(hb&&!document.getElementById('badmin')) hb.insertAdjacentHTML('beforeend','<button type="button" class="btn sm" id="badmin">관리 · 업데이트 넣기</button>')}
   db.collection('votes').onSnapshot(snap=>{
     if(!snap.metadata.fromCache) clearTimeout(timer);
-    const next={}; snap.docs.forEach(d=>{const v=d.data(); if(v) next[d.id]=v}); ALL=next;
+    const next={}; snap.docs.forEach(d=>{const v=fsDec(d.data()||null); if(v) next[d.id]=v}); ALL=next;
     if(uid&&ALL[uid]&&!snap.metadata.hasPendingWrites){const m=ALL[uid]; mine={e:(m.e&&typeof m.e==='object')?JSON.parse(JSON.stringify(m.e)):{},rep:Array.isArray(m.rep)?JSON.parse(JSON.stringify(m.rep)):[],m:(m.m&&typeof m.m==='object')?JSON.parse(JSON.stringify(m.m)):{}}}
     const people=Object.keys(ALL).length;
     st.textContent=(canWrite===false?'보기 전용 — 고른 값은 ‘내용 복사’로 주인에게 보내 주세요 · ':'카드의 ⚙로 등급·난이도를 고르거나 확인 체크 · ')+`지금까지 ${people}명 참여`;
