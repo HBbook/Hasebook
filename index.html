@@ -1560,7 +1560,7 @@ function craftForm(){
 <div class="orhd"><span>이름</span><span>개수</span><span>맡길 곳</span></div><div id="orows">${rows}</div>
 <div class="obtns"><button type="button" class="btn" id="oadd">+ 줄 추가</button>${Object.keys(CART).length?'<button type="button" class="btn" id="ocart">제작 목록 가져오기</button>':''}</div>
 <div class="ofld"><label for="omemo">메모 <small>의뢰서 아래 첫 댓글처럼 뜬다</small></label><textarea id="omemo" maxlength="300" rows="2" placeholder="어디로 보내 줄지, 보상 등 (나뉜 의뢰 모두에 붙는다)">${esc(d.memo)}</textarea></div>
-</form></article><div id="omats">${ordMats(d)}</div><div class="btns osendbar"><span id="omsg" class="hint" role="status" style="margin-right:auto"></span><button type="button" class="btn" id="ocopy">내용 복사</button><button type="button" class="btn pri" id="osend" ${!db||canWrite===false?'disabled':''}>${n>1?`의뢰 ${n}장으로 올리기`:'주문 올리기'}</button></div>`;
+</form></article><div id="omats">${ordMats(d)}</div><div class="btns osendbar"><span id="omsg" class="hint" role="status" style="margin-right:auto"></span><button type="button" class="btn" id="ocopy">내용 복사</button><button type="button" class="btn pri" id="osend" ${!db?'disabled':''}>${n>1?`의뢰 ${n}장으로 올리기`:'주문 올리기'}</button></div>`;
 }
 function gatForm(){
   const d=gDraft||{rows:[['','n',10]],memo:''};
@@ -1573,7 +1573,7 @@ function gatForm(){
 <div class="obtns"><button type="button" class="btn" id="gadd">+ 줄 추가</button></div>
 <div class="ofld"><label for="gmemo">메모 <small>의뢰서 아래 첫 댓글처럼 뜬다</small></label><textarea id="gmemo" maxlength="300" rows="2" placeholder="보상, 받을 곳, 언제까지 등">${esc(d.memo)}</textarea></div>
 </form><datalist id="gatnames">${[...MAPNAMES].sort((a,b)=>a.localeCompare(b,'ko')).map(n=>`<option value="${esc(n)}">`).join('')}</datalist></article>
-<div class="btns osendbar"><span id="omsg" class="hint" role="status" style="margin-right:auto"></span><button type="button" class="btn pri" id="gsend" ${!db||canWrite===false?'disabled':''}>채집물 의뢰 올리기</button></div>`;
+<div class="btns osendbar"><span id="omsg" class="hint" role="status" style="margin-right:auto"></span><button type="button" class="btn pri" id="gsend" ${!db?'disabled':''}>채집물 의뢰 올리기</button></div>`;
 }
 function readG(){ const f=document.getElementById('gform'); if(!f) return gDraft; return {rows:[...f.querySelectorAll('.grow')].map(r=>[r.children[0].value.trim().slice(0,40),r.children[1].value,Math.max(1,Math.min(9999,+r.children[2].value||1))]),memo:(document.getElementById('gmemo')?.value||'').trim().slice(0,300)} }
 function ordMats(d){
@@ -1648,7 +1648,7 @@ function ordList(){
   return h+'</div>';
 }
 function drawOrders(){
-  out.innerHTML=`<h2>주문 <small>제작 의뢰는 맡길 곳별로 나뉘어 올라가고, 채집물 의뢰도 따로 올릴 수 있다. 누구나 체크하고 댓글을 달 수 있다</small></h2><div class="ordwrap"><div class="opanel">${!db?'<p class="warn">claude.ai에 로그인해야 주문을 올리거나 고칠 수 있다.</p>':canWrite===false?'<p class="warn">저장 권한이 없다. ‘내용 복사’로 보내 주세요.</p>':''}${ordForm()}<datalist id="allnames">${N.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div><div id="olist">${ordList()}</div></div>`;
+  out.innerHTML=`<h2>주문 <small>제작 의뢰는 맡길 곳별로 나뉘어 올라가고, 채집물 의뢰도 따로 올릴 수 있다. 누구나 체크하고 댓글을 달 수 있다</small></h2><div class="ordwrap"><div class="opanel">${!db?'<p class="warn">저장소에 연결되지 않았다. 잠시 뒤 새로 고침해 주세요.</p>':''}${ordForm()}<datalist id="allnames">${N.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div><div id="olist">${ordList()}</div></div>`;
 }
 let OPEND=false;
 function redrawOList(){ const l=document.getElementById('olist'); if(!l||cat!=='_order') return; const a=document.activeElement; if(OMODE||(a&&l.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)&&(a.value||a.dataset.tq))){OPEND=true; return} OPEND=false; l.innerHTML=ordList() }
@@ -1723,7 +1723,7 @@ function subscribeOrders(){
 }
 
 /* ---------- live updates (업데이트) ---------- */
-const BUILD=1796623552; // number, bumps on every republish
+const BUILD=1796624093; // number, bumps on every republish
 const LOG0=[["2026-12-07", "12월 업데이트: 새 레시피, 지도, 재료 정보", [["레시피", ["새 레시피 115개 추가 (전체 1136개)", "· 염색 의장(망토·브로치·화승총), 등불 꿀구이·등불 기름, 실타래 등 36개", "· 주문 제작에만 있던 의장 79개 (예복·드레스·망토·장신구 등)", "레시피 카드 아래에 아이템 설명·효과가 바로 보임 (세트 효과는 눌러서 펼침)", "사람들이 고른 난이도 20개 반영", "첫 화면이 '전체' 탭으로 열림"]], ["재료 정보", ["재료 이름을 누르면 설명과 함께 '잘 나오는 순' 장소 목록이 뜸", "· 필요한 숙련 등급, 한 번에 나오는 개수, 집중 채집 여부 표시", "· 장소를 누르면 지도에서 바로 그 자리로 이동"]], ["제작 목록", ["만들 것마다 재료 구성을 단계별로 보여 줌 (처음엔 접혀 있고, 누를 때마다 한 단계씩 펼침)", "먼저 만들어야 하는 중간 재료(초록 '제작')와 캐서 모으는 재료를 구분"]], ["지도", ["새로 열린 장소 64곳 추가 (솔트리치·피트모어·오크홀로우 서쪽 등), 지도 배경도 새로 그림", "★ 유저 추천 수급지 추가: 이탄 덩이, 녹슨 쇠붙이·화살촉·못, 곰 가죽 조각, 안개 짐승의 털 (필요 숙련 등급 포함)", "재료로 찾으면 장소를 잘 나오는 순서대로 번호를 붙여 보여 줌 (순위 정보가 없는 곳은 아래에 따로)", "목록에서 장소를 고르면 지도가 그 자리로 옮겨 가 ▼로 표시하고, 다른 자리는 흐리게"]], ["주문", ["제작 목록에서 가져온 주문이 만드는 분류(세공·대장·요리…)별 의뢰서로 자동으로 나뉨 (줄마다 맡길 곳을 바꿀 수 있음)", "의뢰서 안 재료는 제작 목록처럼 단계별로 펼쳐 보는 구성으로 보임", "누구나 재료마다 ‘있음’ 체크나 개수를 적을 수 있음 · 완제나 중간 재료를 체크하면 그 아래 재료는 자동으로 해결 · 📦로 ‘창고에 올려둘게요’ 표시", "올리기 전·후 모두 재료를 더 넣을 수 있고, 메모는 첫 댓글처럼 뜸", "채집물 의뢰 따로 올리기: 개수 지정 또는 소량(10개 이하)·대량(50개 이상)·상시 필요 중 선택, 메모 가능", "제작자(모으는 사람) 칸에 누구나 이름을 적어 둘 수 있음", "메모 아래로 누구나 댓글을 달 수 있고, 번호에 >>를 붙여 답글을 이어 달 수 있음", "의뢰판처럼 카드로 보이고, 분류별로 골라 볼 수 있음"]], ["휴대폰", ["지도의 장소 목록이 화면 아래에서 올라오는 창으로 바뀜 (손잡이를 눌러 크게/작게)", "장소 정보는 접힌 채로 시작해 지도를 가리지 않음"]]]], ["2026-12-02", "도감 첫 공개", [["레시피", ["분류·등급별 레시피 목록, 재료를 누르면 하위 레시피로 이동", "등급·난이도 고르기, 제작 목록에 담아 필요한 재료 총량 계산"]], ["지도", ["재료로 장소 찾기, 장소별 나는 재료와 자리 등급", "의뢰 재료를 모으는 추천 경로"]], ["그 밖", ["의뢰·주문 탭", "제보 탭 (글·사진·파일로 정보 알려 주기)", "새 버전이 나오면 알림"]]]]]; // [[date, text]] baked into this version
 let PACK=null, META=null, packApplied=null;
 function toast(html,btns){
